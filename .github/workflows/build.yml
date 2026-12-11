@@ -12,9 +12,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Android SDK & Java name: Accept Android SDK Lisenses
-      run yes
-        uses: android-actions/setup-android@v3
+      - name: Setup Android SDK & Java
+    uses: android-actions/setup-android@v3
+
+    -name: Accept Android SDK Licenses
+    run: yes | sdkmanager --licenses || true
+
 
       - name: Install Godot & Export Templates
         run: |
